@@ -24,6 +24,30 @@
           "value": "这项猜想给出了奇偶加权刘维尔和在平方根倒数尺度上的一致严格上界。若猜想成立，结合孙智伟关于该加权和恒负的判据，可推出黎曼假设。"
         }
       },
+      "review": {
+        "boundary_cases": "The real threshold two is included, one is the first index, and an integral cutoff includes its endpoint. At a nonintegral cutoff the sum stops at its integer part and the square root keeps the full real cutoff.",
+        "correspondence": {
+          "conclusion": "The finite reciprocal sum is multiplied by the square root of the real cutoff and the resulting real number is strictly less than negative one.",
+          "correspondence": "The natural floor translates the inclusive integer index range. Adding or subtracting the prime-factor count gives the same parity, so the natural exponent in Lean gives the same signs as the source formula.",
+          "definitions": "Equation One dot Twenty-Two defines the parity-weighted reciprocal sum. The source counts prime factors with multiplicity. One contributes with prime factor count zero, and the summation runs over positive integer indices up to the cutoff.",
+          "hypotheses": "The cutoff is real and is at least two. The finite index set starts at one and includes the natural floor of the real cutoff.",
+          "reviewer": "site-review-NfZqfMRkn1TR2xmBHsC9PXmamOUpvAsy4O5XaFrrt5Y",
+          "scope": "This target covers the first bound after “Moreover”. The opening negativity assertion and the second bound after “Moreover” have their own thresholds and are recorded separately.",
+          "source_statement": "The first assertion after “Moreover” in part two of Hypothesis One dot One on page seven of Sun’s thirteenth preprint gives the strict upper bound for the normalized reciprocal sum at every real cutoff from two onward."
+        },
+        "dependencies": "The target directly uses Mathlib’s arithmetic function for prime factors counted with multiplicity, natural floor, inclusive finite intervals and real square root. Its statement imports Mathlib.",
+        "domains": "The index domain is the positive natural numbers, the cutoff and all arithmetic values of the weighted sum are real, and the power of negative one uses a natural exponent encoding the source parity.",
+        "evidence": {
+          "audit_sha256": "97ecac01f5e3d5c531d29c73b4b8ee2360174682d129f0a1ca22e6507bc5bb81",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00df83a10436ff47fd920c933deeeca5ce10799e55c40e2622ae407af34dd3ae"
+        },
+        "nonvacuity": "Two is an admissible real cutoff and its finite sum has indices one and two. Every larger admissible cutoff continues to contain those two indices.",
+        "preparer": "site-publication-6062c0952b416e9941eed41b96cdea8cca19fd52",
+        "reviewer": "site-review-NfZqfMRkn1TR2xmBHsC9PXmamOUpvAsy4O5XaFrrt5Y",
+        "source_sha256": "99ff2baded0fb3e985e0db4c62d703409810dc7a5bc68dff04f6011813a75b61",
+        "target_digest": "cf0bd703376de211b7487b0643a9936390218b7c12dd63fc47a55090e768bf3f"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "6062c0952b416e9941eed41b96cdea8cca19fd52",
         "sha256": "99ff2baded0fb3e985e0db4c62d703409810dc7a5bc68dff04f6011813a75b61"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf0bd703376de211b7487b0643a9936390218b7c12dd63fc47a55090e768bf3f"
     }
   }
