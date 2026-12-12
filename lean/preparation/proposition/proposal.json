@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $\\Omega(n)$ be the number of prime factors of $n$ counted with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-count",
+      "lean_fragment": "n + ArithmeticFunction.cardFactors n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\nT(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$",
+      "id": "weighted-reciprocal-sum",
+      "lean_fragment": "(Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-1 : ℝ) ^ (n + ArithmeticFunction.cardFactors n) / (n : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sun conjectures that for every real $x\\ge 2$,",
+      "id": "real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (2 : ℝ) ≤ x →\n    (Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sun conjectures that for every real $x\\ge 2$,\n$$\nT(x)\\sqrt{x}<-1.\n$$",
+      "id": "strict-normalized-upper-bound",
+      "lean_fragment": "(fun n => (-1 : ℝ) ^ (n + ArithmeticFunction.cardFactors n) / (n : ℝ))) *\n      Real.sqrt x < (-1 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6062c0952b416e9941eed41b96cdea8cca19fd52",
+  "reading": {
+    "en": {
+      "contribution": "This entry states the strict upper bound for every real cutoff from two onward. It records the inclusive finite sum, the reciprocal weights, and the use of prime factors counted with multiplicity.",
+      "credit": "Zhi-Wei Sun posed this upper bound in part two of Hypothesis One dot One. He reported numerical verification of that part through two billion and proved the separate implication from universal negativity to the Riemann hypothesis in Theorem One dot Five.",
+      "motivation": "Sun’s conjecture concerns a reciprocal Liouville sum with a weight given by the parity of the index. It asks whether the sum multiplied by the square root of its cutoff stays strictly below negative one from two onward. That bound would imply the Riemann hypothesis through Sun’s criterion for negativity of the sum.",
+      "statement": "Define\n$$\nT(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$\nSun conjectures that for every real $x\\ge 2$,\n$$\nT(x)\\sqrt{x}<-1.\n$$",
+      "title": "Sun’s upper bound conjecture for the normalized parity-weighted Liouville sum"
+    },
+    "zh": {
+      "contribution": "本站命题陈述从二起的每个实截点都满足严格上界。求和包含截点以内的全部正整数，各项取整数的倒数作为权重，素因子按重数计。",
+      "credit": "孙智伟在假设一点一第二部分提出这项上界，并报告第二部分的数值核查达到二十亿。他在定理一点五证明该和恒负可推出黎曼假设。",
+      "motivation": "孙智伟的猜想涉及按整数奇偶性取符号的倒数加权刘维尔和。对从二起的每个实截点，猜想要求该和乘以截点的平方根后严格小于负一。结合他关于该和恒负的判据，这项上界若成立便可推出黎曼假设。",
+      "statement": "定义\n$$\nT(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$\n孙智伟猜想，对每个实数 $x\\ge 2$，都有\n$$\nT(x)\\sqrt{x}<-1.\n$$",
+      "title": "孙智伟关于归一化奇偶加权刘维尔和的严格上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031233-8A23-NormalizedParityWeightedLiouvilleSumBelowNegativeOne",
+  "review_scope": {
+    "boundary_cases": "The real threshold two is included, one is the first index, and an integral cutoff includes its endpoint. At a nonintegral cutoff the sum stops at its integer part and the square root keeps the full real cutoff.",
+    "correspondence": {
+      "conclusion": "The finite reciprocal sum is multiplied by the square root of the real cutoff and the resulting real number is strictly less than negative one.",
+      "correspondence": "The natural floor translates the inclusive integer index range. Adding or subtracting the prime-factor count gives the same parity, so the natural exponent in Lean gives the same signs as the source formula.",
+      "definitions": "Equation One dot Twenty-Two defines the parity-weighted reciprocal sum. The source counts prime factors with multiplicity. One contributes with prime factor count zero, and the summation runs over positive integer indices up to the cutoff.",
+      "hypotheses": "The cutoff is real and is at least two. The finite index set starts at one and includes the natural floor of the real cutoff.",
+      "reviewer": "site-review-NfZqfMRkn1TR2xmBHsC9PXmamOUpvAsy4O5XaFrrt5Y",
+      "scope": "This target covers the first bound after “Moreover”. The opening negativity assertion and the second bound after “Moreover” have their own thresholds and are recorded separately.",
+      "source_statement": "The first assertion after “Moreover” in part two of Hypothesis One dot One on page seven of Sun’s thirteenth preprint gives the strict upper bound for the normalized reciprocal sum at every real cutoff from two onward."
+    },
+    "dependencies": "The target directly uses Mathlib’s arithmetic function for prime factors counted with multiplicity, natural floor, inclusive finite intervals and real square root. Its statement imports Mathlib.",
+    "domains": "The index domain is the positive natural numbers, the cutoff and all arithmetic values of the weighted sum are real, and the power of negative one uses a natural exponent encoding the source parity.",
+    "nonvacuity": "Two is an admissible real cutoff and its finite sum has indices one and two. Every larger admissible cutoff continues to contain those two indices.",
+    "preparer": "site-publication-6062c0952b416e9941eed41b96cdea8cca19fd52",
+    "reviewer": "site-review-NfZqfMRkn1TR2xmBHsC9PXmamOUpvAsy4O5XaFrrt5Y",
+    "source_sha256": "99ff2baded0fb3e985e0db4c62d703409810dc7a5bc68dff04f6011813a75b61",
+    "target_digest": "cf0bd703376de211b7487b0643a9936390218b7c12dd63fc47a55090e768bf3f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Author’s thirteenth preprint version, page seven. Equation One dot Twenty-Two defines the weighted sum. The first inequality after “Moreover” in part two of Hypothesis One dot One gives the strict upper bound.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the bound and reported a finite verification through two billion. His Theorem One dot Five proves that negativity of the weighted sum at every real cutoff from one onward implies the Riemann hypothesis.",
+    "revision": "6062c0952b416e9941eed41b96cdea8cca19fd52",
+    "sha256": "99ff2baded0fb3e985e0db4c62d703409810dc7a5bc68dff04f6011813a75b61"
+  },
+  "source_digest": "99ff2baded0fb3e985e0db4c62d703409810dc7a5bc68dff04f6011813a75b61",
+  "sources": {
+    "README.md": {
+      "sha256": "99ff2baded0fb3e985e0db4c62d703409810dc7a5bc68dff04f6011813a75b61"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (2 : ℝ) ≤ x →\n    (Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-1 : ℝ) ^ (n + ArithmeticFunction.cardFactors n) / (n : ℝ))) *\n      Real.sqrt x < (-1 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "cf0bd703376de211b7487b0643a9936390218b7c12dd63fc47a55090e768bf3f"
+  },
+  "target_id": "proposition"
+}

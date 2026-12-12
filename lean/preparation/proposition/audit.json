@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index one has count zero, giving exponent one and hence a term of negative one. Repeated prime factors contribute at their multiplicities.",
+      "clause": "prime-factor-count",
+      "conclusion": "The count enters the sign through its parity. Adding the count and subtracting it differ by twice that count and yield identical signs.",
+      "definitions": "The count is the total number of prime factors with multiplicity as on page two. The arithmetic function assigns the empty factorization of one count zero.",
+      "dependencies": "The factor count in the exponent is supplied by Mathlib’s arithmetic function for the number of prime factors counted with multiplicity.",
+      "hypotheses": "The natural interval starts at one, so each argument to the factor-counting function lies in the positive integer domain.",
+      "nonvacuity": "The interval at cutoff two already includes both the unit with count zero and the prime two with count one.",
+      "quantifiers": "The prime-factor count is evaluated on each positive integer index in the finite sum for every allowed real cutoff.",
+      "scope_and_credit": "The multiplicity convention is specified by Zhi-Wei Sun on page two and used in the definition on page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integer cutoff includes the term at that integer. Between consecutive integers the finite sum has the same index set as at the smaller integer.",
+      "clause": "weighted-reciprocal-sum",
+      "conclusion": "The inclusive interval and reciprocal signs give the finite real value of the sum defined in Equation One dot Twenty-Two.",
+      "definitions": "The summand is the real sign from the parity of the index minus its multiplicity count, divided by the same index cast to the reals.",
+      "dependencies": "The target uses Mathlib’s finite sum over an inclusive natural interval and ordinary real powers and division for the summands.",
+      "hypotheses": "The cutoff is at least two, so its natural floor represents the usual integer part and each denominator in the interval is positive.",
+      "nonvacuity": "At cutoff two the sum includes the first two reciprocal terms. Their signs are both negative and the denominators are one and two.",
+      "quantifiers": "For every allowed cutoff, the finite sum ranges over each positive integer no greater than that real cutoff.",
+      "scope_and_credit": "Sun defines this reciprocal sum on page seven of the original preprint. The separately defined unweighted sum is used in part one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold two is included. A real cutoff between consecutive integers is retained for the square root and rounded down for indexing.",
+      "clause": "real-cutoff",
+      "conclusion": "Each real cutoff meeting the threshold individually must satisfy the strict normalized upper bound.",
+      "definitions": "The same real cutoff determines both the natural floor used by the sum and the real argument of the square root.",
+      "dependencies": "Real order expresses the threshold. Natural floor translates the integer index condition inside the finite sum.",
+      "hypotheses": "Both the first bound after “Moreover” and the target impose a weak lower bound of two on the real cutoff.",
+      "nonvacuity": "The real number two satisfies the threshold, and nonintegral cutoffs such as two and a half also satisfy the threshold.",
+      "quantifiers": "The Lean binder ranges universally over real numbers, with a lower-bound implication guarding the assertion at each cutoff.",
+      "scope_and_credit": "This is the threshold in Sun’s first assertion after “Moreover” in part two. The next assertion starts at three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff two the finite sum is negative three halves and the normalization uses the square root of two. Equality with negative one is excluded by the strict relation.",
+      "clause": "strict-normalized-upper-bound",
+      "conclusion": "The Lean comparison places the normalized value on the left and negative one on the right of a strict less-than relation.",
+      "definitions": "The normalized value is Sun’s finite reciprocal sum multiplied by the positive real square root of the cutoff.",
+      "dependencies": "Mathlib provides real square root, multiplication and strict order. The theorem about the Riemann hypothesis is contextual for this target.",
+      "hypotheses": "The cutoff threshold makes the square root positive. The sum has the source’s inclusive positive integer index range.",
+      "nonvacuity": "The admissible cutoff two gives a concrete instance of the claimed upper bound, with a nonempty finite sum and a positive square root.",
+      "quantifiers": "The strict comparison is required at every real cutoff at or above two, with no further condition on the cutoff.",
+      "scope_and_credit": "Zhi-Wei Sun proposed the upper bound on page seven. Remark One dot Five reports the finite numerical verification of part two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00df83a10436ff47fd920c933deeeca5ce10799e55c40e2622ae407af34dd3ae",
+  "repository": "lean4human/L4H-20261212-031233-8A23-NormalizedParityWeightedLiouvilleSumBelowNegativeOne",
+  "reviewer_operation": "site-review-NfZqfMRkn1TR2xmBHsC9PXmamOUpvAsy4O5XaFrrt5Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the frozen bilingual statement and hypotheses, the README, and the registered Lean bytes against Sun’s thirteenth preprint. Page two specifies the prime-factor convention and page seven supplies the weighted sum in Equation One dot Twenty-Two and the strict upper bound with its own real threshold immediately after “Moreover”. Every substantive part of that bound is represented. The two other assertions in part two have their own coordinates. Remark One dot Five reports finite numerical verification and Theorem One dot Five concerns convergence and an implication from universal negativity.",
+  "source_digest": "99ff2baded0fb3e985e0db4c62d703409810dc7a5bc68dff04f6011813a75b61",
+  "target_id": "proposition"
+}
